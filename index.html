@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="./script.js" defer></script>
+  <title>Feedback Form</title>
+</head>
+<body>
+  <main class="container">
+    <div class="logo">
+      <img class="icon" src="./svg/forum.svg"></img>
+      <h1>Digital Campus</h1>
+    </div>
+
+    <b>Поделитесь своим мнением</b>
+    <p>Есть идеи или обнаружили проблему? Расскажите нам об этом!</p>
+
+    <form id="feedback_form" novalidate>
+      <div class="form-group">
+        <label for="username">Ваше имя *</label>
+        <input
+          type="text"
+          name="username"
+          id="username"
+          placeholder="Введите имя"
+          required
+        >
+        <small class="error" id="nameError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Электронная почта*</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="example@mail.com"
+          required
+        >
+        <small class="error" id="emailError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="topic">Тема обращения *</label>
+        <select id="topic" required>
+          <option value="">Выберите тему</option>
+          <option value="idea">Предложение</option>
+          <option value="problem">Сообщить об ошибке</option>
+          <option value="question">Вопрос</option>
+          <option value="review">Отзыв</option>
+        </select>
+        <small class="error" id="topicError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Ваше сообщение *</label>
+        <textarea
+          id="message"
+          rows="5"
+          maxlength="500"
+          placeholder="Опишите вашу идею или проблему..."
+          required
+        ></textarea>
+        <p class="counter">
+        <span id="charCount">0</span> / 500 символов
+        </p>
+        <small class="error" id="messageError"></small>
+      </div>
+
+      <div class="form-group">
+        <fieldset class="row">
+          <legend>Предпочитаемый способ связи</legend>
+          <input type="radio" name="contact" id="contact-email" value="email" checked>
+          <label for="contact-email">Email</label>
+
+          <input type="radio" name="contact" id="contact-none" value="none">
+          <label for="contact-none">Не требуется</label>
+        </fieldset>
+      </div>
+
+      <input type="checkbox" name="agreement" id="agreement" required>
+      <label for="agreement">Согласие на обработку данных *</label>
+      <small id="agreementError" class="error">
+
+        <button type="submit">
+        <img class="icon-small" src="./svg/outbox.svg">
+        Отправить обращение
+      </button>
+    </form>
+
+    <div id="result" aria-live="polite"></div>
+
+  </main>
+</body>
+</html>
