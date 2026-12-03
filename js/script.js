@@ -68,11 +68,11 @@ function validateMessage() {
     showError(message, "messageError", "Слишком короткое сообщение");
     return false;
   }
-  if(messageValue.length > 500) {
+  else if(messageValue.length > 500) {
     showError(message, "messageError", "Слишком длинное сообщение");
     return false;
   }
-  clearError(topic, "topicError");
+  clearError(message, "messageError");
   return true;
 }
 
