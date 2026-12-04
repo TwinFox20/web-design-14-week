@@ -1,3 +1,11 @@
+const theme = document.getElementById("theme");
+
+const changeTheme = () =>
+  document.documentElement.className = theme.value;
+
+theme.onchange = changeTheme;
+changeTheme()
+
 const form = document.getElementById("feedback_form");
 
 const username = document.getElementById("username");
